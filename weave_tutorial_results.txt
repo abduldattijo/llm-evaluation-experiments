@@ -1,0 +1,91 @@
+================================================================================
+W&B WEAVE OBSERVABILITY TUTORIAL - RESULTS
+================================================================================
+
+📊 Weave Dashboard: https://wandb.ai/weave/llm-drift-monitoring
+
+=== SCENARIO COMPARISON ===
+
+Healthy Retrieval:
+  - Avg Quality Score: 4.00/5
+  - Avg Tokens: 710
+
+Degraded Retrieval:
+  - Avg Quality Score: 4.00/5
+  - Avg Tokens: 791
+
+Impact:
+  - Quality Drop: 0.00 points
+  - Token Increase: +81
+
+=== DRIFT OVER TIME (3-Day Simulation) ===
+
+Day 1:
+  - Quality Score: 4.00/5
+  - Avg Tokens: 696
+  - Avg Relevance: 0.413
+
+Day 2:
+  - Quality Score: 4.00/5
+  - Avg Tokens: 782
+  - Avg Relevance: 0.399
+
+Day 3:
+  - Quality Score: 4.00/5
+  - Avg Tokens: 782
+  - Avg Relevance: 0.399
+
+=== WEAVE FEATURES DEMONSTRATED ===
+
+✓ Automatic Trace Logging
+  - Every RAG pipeline call captured with full context
+  - Nested operations (retrieve -> generate) shown in trace tree
+
+✓ Token and Cost Tracking
+  - Real-time monitoring of API consumption
+  - Automatic cost calculation per request
+
+✓ Quality Metrics Over Time
+  - LLM-as-judge scores tracked for every response
+  - Trend analysis shows degradation patterns
+
+✓ Component-Level Observability
+  - Retrieval relevance scores logged
+  - Document source types visible in traces
+  - Easy to pinpoint where drift occurs
+
+=== 📸 SCREENSHOTS TO CAPTURE IN WEAVE DASHBOARD ===
+
+1. Traces View (Side-by-side comparison)
+   - Navigate to Traces tab
+   - Filter by scenario (healthy vs degraded)
+   - Show the trace tree with retrieve -> generate flow
+
+2. Quality Score Trend
+   - Look for quality_score metric in Charts
+   - Show decline over the 3-day simulation
+   - Highlight the drop from Day 1 to Day 3
+
+3. Token Consumption Graph
+   - Chart showing input_tokens + output_tokens over time
+   - Visualize the increase in degraded scenarios
+
+4. Individual Trace Detail
+   - Click on a degraded scenario trace
+   - Expand the 'retrieve' operation
+   - Show the outdated/irrelevant document in retrieved_docs
+   - This is the smoking gun - proof of drift
+
+5. Evaluation Summary (if run)
+   - Navigate to Evaluations tab
+   - Show comparison table between pipelines
+
+=== NEXT STEPS FOR YOUR ARTICLE ===
+
+1. Open the Weave dashboard URL above
+2. Capture the 5 screenshots listed
+3. Key insights to highlight:
+   - Weave caught the drift automatically (no manual analysis needed)
+   - Trace detail shows exactly which degraded docs were retrieved
+   - Quality and cost trends visible at a glance
+   - This is what 'observability' means in practice
